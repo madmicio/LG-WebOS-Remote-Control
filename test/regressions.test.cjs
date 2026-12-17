@@ -266,6 +266,20 @@ test("all entity dropdown labels use the formatter", () => {
   assert.match(markup(editor.getMediaPlayerEntityDropdown("denonavr")), /Formatted media_player\.receiver/);
 });
 
+test("TV entity dropdown preselects the configured entity", () => {
+  const { Editor, hass } = fixture();
+  hass.entities = {
+    "media_player.first_tv": { platform: "webostv" },
+    "media_player.tv": { platform: "webostv" },
+  };
+  const editor = new Editor();
+  editor.hass = hass;
+  editor.setConfig({ entity: "media_player.tv" });
+  const dropdown = markup(editor.getLgTvEntityDropdown("media_player.tv"));
+  assert.match(dropdown, /<option value="media_player\.tv" selected>/);
+  assert.doesNotMatch(dropdown, /<option value="media_player\.first_tv" selected>/);
+});
+
 test("WoL keeps its default payload and forwards only configured options", () => {
   const { card, calls } = fixture({ mac: "00:11:22:33:44:55" });
   card._media_player_turn_on(card.config.mac);

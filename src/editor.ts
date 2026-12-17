@@ -211,7 +211,7 @@ class LgRemoteControlEditor extends LitElement {
     let mediaPlayerEntities = getMediaPlayerEntitiesByPlatform(this.hass, 'webostv');
     let heading = 'LG Media Player Entity';
     let blankEntity = html``;
-    if(this._config.tventity == '' || !(mediaPlayerEntities).includes(optionValue)) {
+    if(this._config.entity == '' || !(mediaPlayerEntities).includes(optionValue)) {
       blankEntity = html `<option value="" selected> - - - - </option> `;
     }
     return html`
@@ -221,7 +221,7 @@ class LgRemoteControlEditor extends LitElement {
                     @change=${this.configChanged} >
                 ${blankEntity}
                 ${mediaPlayerEntities.map((eid) => {
-      if (eid != this._config.tventity) {
+      if (eid != this._config.entity) {
         return html`<option value="${eid}">${computeEntityName(this.hass, eid) || eid}</option> `;
       }
       else {
